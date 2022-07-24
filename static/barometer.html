@@ -30,16 +30,10 @@
             y: [],
             name: 'raw',
             type: 'scatter',
-            hovertemplate: '<b>%{y:.1f} m</b><extra></extra>'
-        },{
-            x: [],
-            y: [],
-            type: 'scatter',
-            name: 'imu-baro',
-            hovertemplate: '<b>%{y:.1f} m</b><extra></extra>'
+            hovertemplate: '<b>%{y:.2f} m</b><extra></extra>'
         }];
         var layout = {
-            showlegend: true,
+            showlegend: false,
             hovermode: 'x',
             title: 'Visualisation of barometer data with plotly.js',
             font: {
@@ -72,14 +66,13 @@
             var time = message.p_utc * 1000;
             var update = {
                 x: [
-                    [time], [time]
+                    [time]
                 ],
                 y: [
-                    [calculate_pressure_altitude(message.pressure)],
-                    [message.imu_baro_altitude]
+                    [calculate_pressure_altitude(message.pressure)]
                 ]
             };
-            Plotly.extendTraces('graph', update, [0, 1], 20000);
+            Plotly.extendTraces('graph', update, [0], 2000);
         }
     </script>
 </body>
